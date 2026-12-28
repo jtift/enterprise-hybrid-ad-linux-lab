@@ -24,3 +24,13 @@ graph TD
     LINUX01 <-->|"Kerberos/LDAP Auth, DNS"| DC01
     CLIENT01 -->|"HTTPS (Port 443) w/ Trusted SAN Cert"| LINUX01
     DC01 -->|"External DNS Forwarders (1.1.1.1 / 8.8.8.8)"| GW
+
+### Active Directory & GPOs
+![Active Directory OUs and Users](images/ad-users-ous.png)
+![Group Policy Firewall Rules](images/gpo-firewall.png)
+
+### Monitoring, Containers & HTTPS
+![Uptime Kuma Dashboard](images/uptime-kuma-green.png)
+![Portainer Running Containers](images/portainer-containers.png)
+![LAB.LOCAL Intranet Portal](images/intranet-portal.png)
+
