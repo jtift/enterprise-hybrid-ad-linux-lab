@@ -24,6 +24,30 @@ graph TD
     LINUX01 <-->|"Kerberos/LDAP Auth, DNS"| DC01
     CLIENT01 -->|"HTTPS (Port 443) w/ Trusted SAN Cert"| LINUX01
     DC01 -->|"External DNS Forwarders (1.1.1.1 / 8.8.8.8)"| GW
+```
+
+---
+
+## Infrastructure Inventory
+
+| Hostname | Operating System | IP Address | Role & Key Services |
+| :--- | :--- | :--- | :--- |
+| **`DC01`** | Windows Server (Desktop Experience) | `192.168.10.10` *(Static)* | AD DS (`lab.local`), DNS, DHCP (`192.168.10.100–.199`), AD CS (`lab-DC01-CA`), SMB/NTFS Shares, GPO, Windows LAPS |
+| **`LINUX01`** | Ubuntu Server | `192.168.10.20` *(Static)* | Domain-joined (`realmd`/`sssd`), Docker Engine, Nginx Reverse Proxy (`HTTPS/443`), Uptime Kuma v2, Portainer CE |
+| **`CLIENT01`** | Windows 11 Education | `192.168.10.100` *(DHCP)* | Domain-joined client, GPO enforcement, LAPS-managed local admin, Edge browser testing internal PKI |
+
+---
+
+## Core Capabilities Implemented
+
+* **Active Directory & RBAC:** Structured Organizational Units under `Corp` (`Users`, `Workstations`, `Groups`), role-based Security Groups (`SG-IT-Admins`, `SG-Standard-Users`), and an SMB share (`\\DC01\CompanyShare`) secured with NTFS permissions and **Access-Based Enumeration (ABE)**.
+* **Group Policy & Endpoint Hardening:** Automated `S:` drive mapping, pre-logon legal banner, Control Panel lockdown for standard users, centralized Windows Defender Firewall rules, AutoPlay restrictions, and **Windows LAPS** local Administrator password rotation stored in Active Directory.
+* **DNS & DHCP Automation:** Authoritative AD-integrated DNS with external forwarders (`1.1.1.1`, `8.8.8.8`) and Windows Server DHCP (`192.168.10.100–.199`) with Dynamic DNS A/PTR registration.
+* **Internal PKI & Linux Integration:** Enterprise Root CA (`lab-DC01-CA`) issuing multi-domain SAN certificates to an Nginx reverse proxy on `LINUX01` (`intranet.lab.local`, `status.lab.local`, `docker.lab.local`), with Ubuntu joined to `lab.local` via `realmd`/`sssd` and AD group `sudo` mapping.
+
+---
+
+## Screenshots
 
 ### Active Directory & GPOs
 ![Active Directory OUs and Users](images/ad-users-ous.png)
@@ -33,4 +57,3 @@ graph TD
 ![Uptime Kuma Dashboard](images/uptime-kuma-green.png)
 ![Portainer Running Containers](images/portainer-containers.png)
 ![LAB.LOCAL Intranet Portal](images/intranet-portal.png)
-
